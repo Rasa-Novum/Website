@@ -1,26 +1,17 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import text from '../lang/en_us.json';
+import { ReactComponent as Sun } from '../icons/pixelarticons/sun.svg';
+import { ReactComponent as Moon } from '../icons/pixelarticons/moon.svg';
+import { ReactComponent as Menu } from '../icons/pixelarticons/menu.svg';
+import IconButton from './IconButton';
 
-function Header() {
+export default function Header({ open, dark, toggleScene }) {
   return (
     <header>
-      <Link to="/">
-        <button className="minecraft-btn">Home</button>
-      </Link>
-      <Link to="/mods">
-        <button className="minecraft-btn">Our Mods</button>
-      </Link>
-      <Link to="/team">
-        <button className="minecraft-btn">The Team</button>
-      </Link>
-      <Link to="/philosophy">
-        <button className="minecraft-btn">Thoughts</button>
-      </Link>
-      <Link to="/socials">
-        <button className="minecraft-btn">Socials</button>
-      </Link>
+      <h1><img src="/assets/landing.webp" alt={text.siteName} /></h1>
+      <IconButton className="lighting" icon={dark ? Sun : Moon}
+        label={dark ? text.brightMode : text.darkMode} onClick={toggleScene} />
+      <IconButton icon={Menu} label={text.menu} aria-haspopup="dialog" onClick={() => open('mods')} />
     </header>
   );
 }
-
-export default Header;

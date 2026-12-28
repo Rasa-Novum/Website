@@ -1,0 +1,200 @@
+dialog {
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  color: white;
+  font-size: inherit;
+  animation: appear .23s ease-out;
+}
+dialog::backdrop { background: #0d0907a8; animation: dim .24s ease-in; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes dim { from { background: transparent; } }
+.control.close {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: .65cqw;
+  width: clamp(28px, 2.6cqw, 5dvh);
+  z-index: 2;
+}
+dialog h2 { font: inherit; }
+dialog p { line-height: 1.45; }
+.journal h2 {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-offset: .18em;
+}
+:is(.download, .links button, .return) {
+  position: relative;
+  text-decoration: none;
+}
+/* A single bar avoids hairline seams between separately painted words. */
+:is(.download, .links button, .return)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.11em;
+  height: .08em;
+  background: currentColor;
+}
+:is(.download, .links button, .return):is(:hover, :focus-visible) { color: #ffdb71; }
+.mod-title, .mod-copy {
+  display: grid;
+  gap: 1em;
+  justify-items: center;
+}
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6em 1.4em;
+}
+.downloads > * { white-space: nowrap; }
+.journal .downloads { justify-content: start; }
+.icon { display: block; aspect-ratio: 1; width: min(5em, 8cqw); }
+.mod-title { text-align: center; line-height: 1.4; }
+.parchment, .journal {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1.5em;
+  filter: drop-shadow(0 .45cqw .5cqw #0007);
+}
+.paper { position: absolute; width: 100%; pointer-events: none; z-index: -1; }
+.parchment {
+  font-size: min(1em, 3.25dvh);
+  width: min(31em, 80cqw, 98dvh);
+  aspect-ratio: 256 / 196;
+  padding-inline: 10%;
+  color: #392212;
+}
+.parchment .paper { top: -15.31%; }
+.parchment .mod-title { gap: .45em; }
+.parchment h2 { font-size: 1.5em; }
+.parchment .icon { width: 4em; }
+.journal {
+  width: min(41em, 94cqw, 120dvh);
+  aspect-ratio: 335 / 220;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10%;
+  padding-inline: 14%;
+  color: #494036;
+}
+.journal .paper { top: 0; }
+.journal .mod-copy { justify-items: start; }
+:is(.parchment, .journal, .timber-frames) .download:is(:hover, :focus-visible) { color: #922e15; }
+.panel, .blocks {
+  width: min(31em, 85cqw);
+  padding: 2.2cqw;
+  max-height: min(44cqw, 82dvh);
+  overflow: auto;
+  display: grid;
+  justify-items: center;
+  gap: 1.6cqw;
+  background: #211d19f5;
+  border: .2cqw solid #0c0908;
+  box-shadow: inset .18cqw .18cqw #837863, inset -.18cqw -.18cqw #493f35, 0 .45cqw 0 #0006;
+  text-shadow: var(--shadow);
+  scrollbar-color: #aa9570 #14100d;
+}
+@supports selector(::-webkit-scrollbar) {
+  .panel, .blocks { scrollbar-color: auto; }
+  dialog ::-webkit-scrollbar { width: 14px; }
+  dialog ::-webkit-scrollbar-track { background: #100d0b; border: 2px solid #332b21; }
+  dialog ::-webkit-scrollbar-thumb {
+    background: #978460;
+    border: 2px solid #100d0b;
+    box-shadow: inset 2px 2px #cbb892, inset -2px -2px #685637;
+  }
+  dialog ::-webkit-scrollbar-thumb:hover { background: #c0a271; }
+}
+:is(.panel, .blocks) h2, .container h1 { font-size: min(3cqw, 27px); color: #ffdf85; font-weight: normal; }
+.catalog { width: 100%; }
+.catalog button, .item-list {
+  width: 100%;
+  display: flex;
+  gap: 1.25cqw;
+  align-items: center;
+  text-align: left;
+  padding: .48cqw 1cqw;
+  cursor: pointer;
+}
+.catalog img, .item-avatar { width: var(--item); height: var(--item); object-fit: contain; }
+:is(.catalog button, .item-list):is(:hover, :focus-visible) { background: #ffffff16; color: #ffdf85; }
+.links { display: flex; gap: 2cqw; }
+.return { justify-self: start; }
+.container strong { font-weight: normal; text-shadow: 1px 0 currentColor, var(--shadow); }
+.container { font-size: min(18px, 2cqw); line-height: 1.5; }
+.container > * { display: block; margin-bottom: 1cqw; }
+.container ul { padding: 0; list-style: none; }
+.container h1 svg { width: 1em; height: 1em; margin-left: .5em; vertical-align: middle; }
+.item-avatar { flex-shrink: 0; }
+.item-list { text-decoration: none; }
+.tag { color: #ffdf85; }
+
+.blocks, .roxy {
+  position: relative;
+  isolation: isolate;
+  width: min(35em, 90cqw, 108dvh);
+  aspect-ratio: 7 / 5;
+  padding: 1.5em 10%;
+  font-size: min(1em, 3.25dvh);
+  align-content: center;
+  gap: 1.2em;
+}
+.wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: -1;
+}
+.timber-frames {
+  background: #e8d9ba;
+  color: #392212;
+  border-color: #201509;
+  text-shadow: none;
+}
+.timber-frames h2 { color: inherit; }
+.rock-n-stone .wall { filter: brightness(.7); }
+.rock-n-stone { --shadow: 2px 2px #111, -1px 0 #211f1e, 0 -1px #211f1e; }
+.rock-n-stone::after, .roxy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 3px 3px #fff3, inset -3px -3px #0006;
+  pointer-events: none;
+}
+
+/* The three gridlines on the Roxy icon sit 38% of its width apart. */
+.roxy {
+  overflow: clip;
+  --logo: min(6.4em, 10cqw);
+  --grid: calc(var(--logo) * .385);
+  --lines: #401615 3%, transparent 3% 46%, #a64043 46% 49%,
+    #df5c59 49% 51%, #a64043 51% 54%, transparent 54% 97%, #401615 97%;
+  background: #2c0b07;
+  border-color: #170300;
+  text-shadow: 2px 2px #1c0300, -1px -1px #1c0300;
+}
+.roxy h2 { color: #ffb3a6; }
+.roxy .icon {
+  width: var(--logo);
+  --fade: transparent, black 9% 91%, transparent;
+  mask-image: linear-gradient(var(--fade)), linear-gradient(to right, var(--fade));
+  mask-composite: intersect;
+}
+.roxy .emblem { position: relative; }
+.roxy .emblem::before {
+  content: "";
+  position: absolute;
+  inset: -40em;
+  z-index: -1;
+  background: linear-gradient(transparent 50%, #200300c4 56%),
+    linear-gradient(to right, var(--lines)) center / var(--grid) var(--grid),
+    linear-gradient(var(--lines)) center / var(--grid) var(--grid);
+  pointer-events: none;
+}

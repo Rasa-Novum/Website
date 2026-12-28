@@ -1,13 +1,39 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@font-face {
+  font-family: Monocraft;
+  src: url('../public/assets/scene/monocraft.woff2') format('woff2');
+  font-display: swap;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090909;
+  color: #fff;
+  font-family: Monocraft, monospace;
+  /* Monocraft's glyph grid is nine pixels per em. */
+  font-size: 18px;
+  -webkit-font-smoothing: none;
+}
+@media (min-width: 1900px) and (min-height: 900px) {
+  body { font-size: 27px; }
+}
+@media (max-width: 1023px) {
+  body { font-size: 1.55vw; }
+}
+#root { display: grid; height: 100dvh; place-items: center; }
+button, a { font: inherit; color: inherit; cursor: pointer; }
+button { background: none; border: none; padding: 0; }
+img, svg { image-rendering: pixelated; }
+h1, h2, h3, p, ul { margin: 0; }
+.control svg, .container svg { shape-rendering: crispEdges; }
+:where(dialog, .panel, .blocks, button, a):focus { outline: none; }
+@media (forced-colors: active) {
+  :is(button, a):focus-visible { outline: 2px solid Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,0 +1,48 @@
+@font-face {
+  font-family: AltarRunes;
+  src: url('../../public/assets/scene/altar/runes.woff2') format('woff2');
+  font-display: swap;
+}
+.altar-book {
+  position: relative;
+  width: min(50em, 96cqw, 116dvh);
+  aspect-ratio: 350 / 250;
+  font-family: Monocraft, AltarRunes, monospace;
+  color: #482618;
+  filter: drop-shadow(0 6px 8px #0006);
+  container-type: inline-size;
+}
+.altar-book img, .altar-icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.altar-book h2, .altar-book p, .altar-book .downloads {
+  position: absolute;
+  line-height: 1.25;
+  font-size: min(1em, 2.32cqw);
+}
+.altar-book h2 {
+  top: 18%;
+  left: 17.4%;
+  width: 30%;
+  text-align: center;
+}
+.altar-icon { image-rendering: pixelated; }
+.altar-book p { top: 19%; left: 52.5%; width: 30%; }
+.altar-book p::before {
+  content: "";
+  float: left;
+  width: 46%;
+  height: 14.5cqw;
+}
+.altar-book .ink { opacity: .55; }
+.altar-book .downloads {
+  top: 66%;
+  left: 52.5%;
+  width: 30%;
+  gap: .35em;
+}
+dialog:has(.altar-book) { animation: none; }
+dialog:has(.altar-book) .close { right: 12%; bottom: 92%; }

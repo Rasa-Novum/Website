@@ -1,0 +1,125 @@
+{
+  "siteName": "Rasa Novum",
+  "menu": "Menu",
+  "close": "Close",
+  "brightMode": "Switch to bright mode",
+  "darkMode": "Switch to dark mode",
+  "explore": "Explore Rasa Novum mods",
+  "handbookPrompt": "Press [N]",
+  "workInProgress": "Work in progress",
+  "modrinth": "View on Modrinth",
+  "curseforge": "View on CurseForge",
+  "mods": {
+    "travellers-handbook": {
+      "name": "Traveller's Handbook",
+      "description": "Keep a journal of your travels. Discover new entries as you explore, craft and complete goals."
+    },
+    "via-romana": {
+      "name": "Via Romana",
+      "description": "Build a road, walk it to chart the route, then link signs along the way. Use the signs to fast travel or auto-walk between stops."
+    },
+    "roxy": {
+      "name": "Roxy",
+      "description": "See distant peaks and valleys by running Voxy on older Minecraft versions. Roxy lets you run Voxy on Fabric, Forge and NeoForge."
+    },
+    "timber-frames": {
+      "name": "Timber Frames",
+      "description": "Build timber framed homes with beams that connect across blocks. Use the broadknife to shape the beams and customize each wall."
+    },
+    "rock-n-stone": {
+      "name": "Rock n Stone",
+      "description": "Customize ore generation, then sample the terrain before you dig. Ore deposits form in different climates and environments, giving you clues about where to prospect."
+    },
+    "enchanting-altar": {
+      "name": "Altar-native Enchanting",
+      "description": "Place an item on each of the pillars. Use the altar to enchant your gear without using experience."
+    },
+    "ender-sender": {
+      "name": "Ender Sender",
+      "description": "Keep building while the Ender Sender refills your inventory as you place blocks from a distance."
+    }
+  },
+  "pages": {
+    "team": {
+      "name": "Team",
+      "title": "Meet the Team",
+      "paragraphs": [
+        "We're a small development team based in Canada comprised of high school friends!",
+        "The Rasa Novum Modding project is an extrapolation of our efforts to run a small, private, Minecraft modded server for our friend circles. We felt we had some really solid, unique ideas for the modded Minecraft space, so we decided to take things a step further and start developing our own mods."
+      ],
+      "links": [
+        {
+          "name": "xameryn",
+          "role": "Lead Developer",
+          "link": "https://github.com/xameryn",
+          "avatar": "/assets/xameryn.jpg"
+        },
+        {
+          "name": "Science Bird",
+          "role": "Artist",
+          "link": "https://x.com/TheScienceBird",
+          "avatar": "/assets/sciencebird.jpg"
+        },
+        {
+          "name": "spektrum",
+          "role": "Developer & Modpack Curator",
+          "link": "https://x.com/spekkyR6",
+          "avatar": "/assets/spektrum.jpg"
+        },
+        {
+          "name": "Michiel de Ruyter",
+          "role": "Translator / Idea Guy",
+          "link": "https://x.com/AlecvdeB",
+          "avatar": "/assets/michielderuyter.jpg"
+        }
+      ]
+    },
+    "philosophy": {
+      "name": "Philosophy",
+      "title": "Rasa Novum's Core Philosophies:",
+      "principles": [
+        {
+          "heading": "#1 - Incentivise Infrastructure",
+          "body": "Players are encouraged to build infrastructure that benefits the community. This can be anything from a public farm, to a fast travel system, to a community storage area. We want to reward players for going above and beyond to help the server grow."
+        },
+        {
+          "heading": "#2 - Encourage Community",
+          "body": "Players are encouraged to work together to build towns, cities, and nations. We want players to feel like they are part of something bigger than themselves, and that they are making a difference in the world."
+        },
+        {
+          "heading": "#3 - Promote Server Longevity",
+          "body": "We want players to stick around for the long haul. We will make changes to the server to keep things fresh and interesting, and to keep players engaged and excited to play."
+        },
+        {
+          "heading": "#4 - Minecraft Isn't Perfect",
+          "body": "Minecraft is a great game but is inherently flawed as far as balance goes. We will make changes we see as an improvement regardless of how intrinsic a feature is to the base game."
+        }
+      ]
+    },
+    "socials": {
+      "name": "Socials",
+      "title": "Reach out to us below",
+      "links": [
+        {
+          "name": "Discord",
+          "role": "Our main hub of communication",
+          "link": "https://discord.gg/yc3eGBswpm",
+          "icon": "discord"
+        },
+        {
+          "name": "Xitter",
+          "role": "Follow for mod and server announcements",
+          "link": "https://x.com/Rasa_Novum",
+          "icon": "x"
+        },
+        {
+          "name": "GitHub",
+          "role": "Visit to post issues and check documentation",
+          "link": "https://github.com/RasaNovum",
+          "icon": "github"
+        }
+      ],
+      "icon": "hand"
+    }
+  }
+}

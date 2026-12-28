@@ -1,0 +1,100 @@
+.valley, .landscape, .hotspot, .valley::after {
+  position: absolute;
+  inset: 0;
+}
+.scene {
+  position: absolute;
+  width: max(100%, min(177.77778dvh, 133.33333vw));
+  aspect-ratio: 16 / 9;
+  top: 62%;
+  left: 50%;
+  transform: translate(-50%, -62%);
+}
+.landscape, .hotspot, .hotspot svg { width: 100%; height: 100%; }
+.landscape.alternate { transition: opacity .45s ease-in-out; }
+.valley::after {
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 55%, #0a080833 100%),
+    linear-gradient(#0f11142e, transparent 25% 82%, #0a0b0b59);
+}
+.lava {
+  position: absolute;
+  width: 10%;
+  height: 28%;
+  top: 31%;
+  left: 50.6%;
+  transform: rotate(-25deg);
+  background: radial-gradient(ellipse closest-side, #ffab21ad, #ff6a0022 72%, transparent);
+  mix-blend-mode: screen;
+  animation: flicker 3.6s ease-in-out infinite;
+}
+@keyframes flicker { 0%, 100%, 42% { opacity: .15; } 20%, 67% { opacity: 1; } }
+.hotspot {
+  pointer-events: none;
+  outline: none;
+  color: #fffcf4;
+}
+.hotspot svg { display: block; overflow: visible; }
+.region {
+  pointer-events: fill;
+  fill: #ffe698;
+  filter: blur(18px);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.hotspot:is(:hover, :focus-visible) .region { opacity: .27; }
+.hotspot:active .region { opacity: .6; }
+.pin {
+  pointer-events: auto;
+  position: absolute;
+  /* Keep the summit label below the window edge on wide displays. */
+  top: max(var(--anchor-y), calc(62% - 62vh + 4em));
+  transform: translate(-50%, -100%);
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: opacity .2s;
+}
+.pin, .handbook { text-shadow: var(--shadow), -1px 0 #19130f, 0 -1px #19130f, 1px 0 #19130f; }
+.sprite {
+  display: block;
+  width: var(--item);
+  height: var(--item);
+  animation: bob 3s steps(4) var(--delay) infinite;
+}
+.sprite img, .handbook img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(2px 2px #140e0abf);
+}
+@keyframes bob { 50% { transform: translateY(4px); } }
+.hotspot:is(:hover,:focus-visible) .pin, .handbook:is(:hover, :focus-visible) { color: #fff29d; }
+.hotspot:is(:hover,:focus-visible) .sprite, .handbook:is(:hover, :focus-visible) img {
+  filter: brightness(1.2) drop-shadow(0 0 6px #ffd545);
+}
+.handbook {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: .95cqw;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  animation: prompt 2.62s ease-in-out infinite;
+}
+.handbook img { width: var(--item); }
+@keyframes prompt { 50% { opacity: .15; } }
+.handbook:is(:hover, :focus-visible) { animation: none; }
+.paused .pin { opacity: 0; }
+.paused .handbook { animation: none; opacity: 0; }
+.hotspot[aria-expanded="true"] .region { animation: flash .38s ease-out; }
+.handbook[aria-expanded="true"] { animation: book-glow .32s ease-out; }
+@keyframes book-glow {
+  from { opacity: 1; filter: drop-shadow(0 0 .6cqw #ffe798); }
+  to { opacity: 0; }
+}
+@keyframes flash { from { opacity: .7; } to { opacity: 0; } }

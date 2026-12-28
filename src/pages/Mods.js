@@ -1,30 +1,85 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import { mods } from '../mods';
+import text from '../lang/en_us.json';
+import { ReactComponent as Close } from '../icons/pixelarticons/close.svg';
+import IconButton from '../components/IconButton';
+import BlockBackground from '../components/BlockBackground';
+import AltarBook from '../components/AltarBook';
+import InfoPage from './InfoPage';
+import './Mods.css';
 
-const modList = [
-  { avatar: '/assets/tf.png', name: 'Timber Frames', role: 'Build walls out of various timber frames and bring your medieval builds to the next level.', link: 'https://modrinth.com/mod/timber-frames' },
-  { avatar: '/assets/vr.png', name: 'Via Romana', role: 'Introduces a fast travel system where players can link signs over paths, allowing for instant teleportation between them.', link: 'https://modrinth.com/mod/via-romana' },
-  { avatar: '/assets/es.png', name: 'Ender Sender', role: 'Gives players the power to refill their inventory as they place blocks. No need to go back-and-forth!', link: 'https://www.curseforge.com/minecraft/mc-mods/ender-sender' },
+const providers = [
+  [text.modrinth, 'https://modrinth.com/mod/'],
+  [text.curseforge, 'https://www.curseforge.com/minecraft/mc-mods/'],
 ];
 
-function Mods() {
-  const handleClick = (url) => {
-    window.open(url, '_blank');
-  };
+function ModInfo({ mod }) {
+  const links = (
+    <div className="downloads">
+      {mod.unpublished ? <span>{text.workInProgress}</span> : providers.map(([label, base]) => (
+        <a key={base} className="download" href={base + mod.slug} target="_blank" rel="noreferrer">
+          {label}
+        </a>
+      ))}
+    </div>
+  );
+
+  if (mod.theme === 'altar') return <AltarBook mod={mod}>{links}</AltarBook>;
 
   return (
-    <div>
-      <h1>Check out our mods!</h1>
-      <p>Made with love ❤️</p>
-      <ul>
-        {modList.map((member, index) => (
-          <li key={index} className='item-list' onClick={() => handleClick(member.link)}>
-            <img src={member.avatar} alt={member.name} className='item-avatar'/>
-            <div className='item-info'><strong>{member.name}</strong> - {member.role}</div>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section className={mod.theme + ' ' + mod.slug}>
+      {mod.paper && <img className="paper" src={mod.paper} alt="" />}
+      {mod.theme === 'blocks' && <BlockBackground slug={mod.slug} />}
+      <div className="mod-title">
+        <div className="emblem"><img className="icon" src={mod.icon} alt="" /></div>
+        <h2>{mod.name}</h2>
+      </div>
+      <div className="mod-copy">
+        <p>{mod.description}</p>
+        {links}
+      </div>
+    </section>
   );
 }
 
-export default Mods;
+function Menu({ open }) {
+  return (
+    <section className="panel">
+      <h2>{text.siteName}</h2>
+      <div className="catalog">
+        {mods.map(item => (
+          <button key={item.slug} onClick={() => open(item.slug)}>
+            <img src={item.icon} alt="" />{item.name}
+          </button>
+        ))}
+      </div>
+      <div className="links">
+        {Object.entries(text.pages).map(([path, { name }]) =>
+          <button key={path} onClick={() => open(path)}>{name}</button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default function Mods({ mod, page, open, close }) {
+  const dialog = useRef(null);
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  return (
+    <dialog ref={dialog} aria-label={mod?.name || page?.name || text.menu}
+      onCancel={close} onClick={event => { if (event.target === dialog.current) close(); }}>
+      <IconButton className="close" icon={Close} label={text.close} onClick={close} />
+      {mod ? <ModInfo mod={mod} /> : page ? (
+        <section className="panel">
+          <button className="return" onClick={() => open('mods')}>&lt; {text.menu}</button>
+          <InfoPage page={page} />
+        </section>
+      ) : <Menu open={open} />}
+    </dialog>
+  );
+}
