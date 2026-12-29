@@ -11,25 +11,23 @@
 @media (min-width: 1900px) and (min-height: 900px) {
   .frame { --item: 48px; }
 }
-.paused header { opacity: 0; }
-header {
+.frame:has(dialog[open]) :is(header, .brand, .pin, .handbook) { opacity: 0; }
+.brand, header {
   transition: opacity .18s;
   position: absolute;
   inset: 0 0 auto;
   padding: 1.8cqw 2.1cqw;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
   pointer-events: none;
   z-index: 1;
 }
-h1 img {
+header { display: flex; justify-content: flex-end; }
+.brand img {
   display: block;
   width: 12cqw;
   filter: drop-shadow(3px 3px #120c0be0) drop-shadow(0 0 .48cqw #ff202080);
 }
 header button { pointer-events: auto; }
-.lighting { margin: 0 .7cqw 0 auto; }
+.lighting { margin-right: .7cqw; }
 .control {
   display: grid;
   place-items: center;

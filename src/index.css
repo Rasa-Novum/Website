@@ -1,11 +1,14 @@
 @font-face {
   font-family: Monocraft;
-  src: url('../public/assets/scene/monocraft.woff2') format('woff2');
+  src: url('/assets/scene/monocraft.woff2') format('woff2');
   font-display: swap;
 }
 
 * { box-sizing: border-box; }
 body {
+  display: grid;
+  height: 100dvh;
+  place-items: center;
   margin: 0;
   background: #090909;
   color: #fff;
@@ -20,7 +23,6 @@ body {
 @media (max-width: 1023px) {
   body { font-size: 1.55vw; }
 }
-#root { display: grid; height: 100dvh; place-items: center; }
 button, a { font: inherit; color: inherit; cursor: pointer; }
 button { background: none; border: none; padding: 0; }
 img, svg { image-rendering: pixelated; }

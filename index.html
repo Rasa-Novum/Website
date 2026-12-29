@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/assets/rn.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" href="/assets/scene/monocraft.woff2" type="font/woff2" crossorigin />
+    <link id="landscape" as="image" fetchpriority="high"
+      data-day="/assets/scene/day.webp" data-night="/assets/scene/night.webp" />
+    <script>
+      // Start only the saved scene before the app bundle arrives.
+      {
+        const link = document.getElementById('landscape');
+        let night = false;
+        try {
+          night = localStorage.getItem('scene') === 'night';
+        } catch {
+          // Storage may be disabled.
+        }
+        link.href = night ? link.dataset.night : link.dataset.day;
+        link.rel = 'preload';
+      }
+    </script>
+    <meta name="theme-color" content="#090909" />
+    <meta name="description" content="Explore Minecraft mods by Rasa Novum." />
+    <link rel="apple-touch-icon" href="/assets/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Rasa Novum</title>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to explore the mods.</noscript>
+    <div class="frame">
+      <h1 class="brand"><img src="/assets/landing.webp" alt="Rasa Novum" /></h1>
+      <div id="root"></div>
+    </div>
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
+</html>

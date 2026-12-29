@@ -1,6 +1,6 @@
 @font-face {
   font-family: AltarRunes;
-  src: url('../../public/assets/scene/altar/runes.woff2') format('woff2');
+  src: url('/assets/scene/altar/runes.woff2') format('woff2');
   font-display: swap;
 }
 .altar-book {

@@ -89,8 +89,7 @@
 .handbook img { width: var(--item); }
 @keyframes prompt { 50% { opacity: .15; } }
 .handbook:is(:hover, :focus-visible) { animation: none; }
-.paused .pin { opacity: 0; }
-.paused .handbook { animation: none; opacity: 0; }
+.frame:has(dialog[open]) .handbook[aria-expanded="false"] { animation: none; }
 .hotspot[aria-expanded="true"] .region { animation: flash .38s ease-out; }
 .handbook[aria-expanded="true"] { animation: book-glow .32s ease-out; }
 @keyframes book-glow {
