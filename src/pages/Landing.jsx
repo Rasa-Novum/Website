@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { regions, handbook } from '../mods';
 import text from '../lang/en_us.json';
+import Panorama from '../components/Panorama';
 import './Landing.css';
 
 function Hotspot({ mod, open, index, selected }) {
@@ -37,7 +38,7 @@ export default function Landing({ open, selected, scene, dark, onReady }) {
 
   return (
     <main className="valley" aria-label={text.explore}>
-      <div className="scene">
+      <Panorama layer="scene" initialPosition={0.5}>
         <img className="landscape" src={scene.initial}
           fetchPriority="high" onLoad={sceneLoaded} onError={sceneLoaded} alt="" draggable="false" />
         {(preload || switched || alternateReady) && (
@@ -49,7 +50,7 @@ export default function Landing({ open, selected, scene, dark, onReady }) {
         {regions.map((mod, index) => (
           <Hotspot key={mod.slug} mod={mod} index={index} open={open} selected={selected === mod} />
         ))}
-      </div>
+      </Panorama>
       <button className="handbook" onClick={() => open(handbook.slug)} aria-expanded={selected === handbook}
         aria-label={handbook.name} aria-keyshortcuts="N" aria-haspopup="dialog">
         <span>{text.handbookPrompt}</span>

@@ -24,7 +24,7 @@ dialog::backdrop { background: #0d0907a8; animation: dim .24s ease-in; }
 ::view-transition-old(dialog-content) { animation: appear .1s ease-in reverse both; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes dim { from { background: transparent; } }
-dialog > section:not(.altar-book) { text-align: center; }
+dialog section:not(.altar-book) { text-align: center; }
 dialog h2 { font: inherit; }
 dialog p { line-height: 1.45; }
 :is(.download, .links button, .return) {
@@ -106,7 +106,17 @@ dialog p { line-height: 1.45; }
   mix-blend-mode: multiply;
   mask: url('../icons/tutorial-mask.webp') center / 106% no-repeat;
 }
+.book-reader { pointer-events: none; }
+.spread > section::before {
+  content: "";
+  position: absolute;
+  inset: var(--book-inset);
+  z-index: -1;
+  pointer-events: auto;
+}
+.spread :is(.downloads, .tally) { pointer-events: auto; }
 .journal {
+  --book-inset: calc(100% * 20 / 220) calc(100% * 32 / 335) calc(100% * 20 / 220) calc(100% * 30 / 335);
   font-size: min(1em, 2.9dvh);
   width: min(41em, 94cqw, 120dvh);
   aspect-ratio: 335 / 220;
@@ -251,3 +261,73 @@ dialog p { line-height: 1.45; }
 }
 .ender-sender h2 { color: #8be8a8; }
 .ender-sender .download:is(:hover, :focus-visible) { color: #e46ee9; }
+
+@media (max-width: 720px) and (orientation: portrait) {
+  dialog { font-size: min(4cqw, 3dvh, 18px); max-width: 100%; }
+  .panel, .blocks, .roxy { width: 92cqw; border-width: 2px; }
+  .panel { --bevel: 2px; }
+  .panel-body, .blocks, .roxy {
+    max-height: 84dvh;
+    gap: 1em;
+    padding: 1.5em 5%;
+  }
+  .blocks, .roxy {
+    aspect-ratio: auto;
+    min-height: 64cqw;
+    padding: 2em 7%;
+  }
+  .icon { width: 5em; }
+  .roxy { --logo: 6em; }
+  :is(.panel, .blocks) h2, .container h1, .parchment h2 { font-size: 1.3em; }
+  .container { font-size: 1em; }
+  .container > * { margin-bottom: 1em; }
+  .links { flex-wrap: wrap; justify-content: center; gap: .3em 1em; }
+  .catalog button, .item-list, .return, .links button, .download {
+    min-height: 44px;
+    align-content: center;
+  }
+  .catalog button, .item-list { padding-block: .55em; gap: .6em; }
+  .downloads { gap: 0 1em; }
+  :is(.download, .links button, .return)::after { bottom: calc(50% - .75em); }
+  .parchment {
+    width: min(92cqw, 72dvh, 26em);
+    aspect-ratio: 196 / 256;
+    gap: 1em;
+  }
+  .parchment .paper {
+    width: calc(100% * 256 / 196);
+    left: calc(-100% * 30 / 196);
+    top: 0;
+    transform: rotate(90deg);
+  }
+  .book-reader { width: 100cqw; }
+  .book-reader .scroll-indicator {
+    position: fixed;
+    width: min(280px, 118vw - var(--visible));
+    animation: appear .2s ease-out;
+  }
+  .spread {
+    width: 100%;
+    container-type: inline-size;
+    overflow: clip;
+  }
+  .spread:has(.journal, .altar-book .altar-icon) {
+    width: min(194vw, 110dvh, 900px);
+    animation: read-page .7s cubic-bezier(.4, 0, .25, 1);
+  }
+  @keyframes read-page { from { width: 100%; } }
+  .spread .altar-book {
+    width: 124%;
+    margin-left: -13%;
+    font-size: 2.88cqw;
+  }
+  .spread .journal {
+    width: 116%;
+    margin-left: -7.5%;
+    padding-inline: 16% 17.4%;
+    font-size: 2.75cqw;
+  }
+  .journal h2 { font-size: 1.05em; }
+  .journal .mod-copy { gap: .35em; }
+  .journal .download { min-height: 3em; font-size: .93em; }
+}

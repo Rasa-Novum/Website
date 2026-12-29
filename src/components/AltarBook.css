@@ -4,6 +4,7 @@
   font-display: swap;
 }
 .altar-book {
+  --book-inset: 14% calc(100% * 36 / 350) 14% calc(100% * 43 / 350);
   position: relative;
   width: min(50em, 96cqw, 116dvh);
   aspect-ratio: 350 / 250;
@@ -11,13 +12,6 @@
   color: #482618;
   filter: drop-shadow(0 6px 8px #0006);
   container-type: inline-size;
-  pointer-events: none;
-}
-.altar-book::before {
-  content: "";
-  position: absolute;
-  inset: 14% calc(100% * 36 / 350) 14% calc(100% * 43 / 350);
-  pointer-events: auto;
 }
 .altar-book img, .altar-icon {
   position: absolute;
@@ -46,7 +40,6 @@
 }
 .altar-book .ink { opacity: .55; }
 .altar-book .downloads {
-  pointer-events: auto;
   top: 66%;
   left: 52.5%;
   width: 30%;

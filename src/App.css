@@ -11,7 +11,10 @@
 @media (min-width: 1900px) and (min-height: 900px) {
   .frame { --item: 48px; }
 }
-.frame:has(dialog[open]) :is(header, .brand, .pin, .handbook) { opacity: 0; }
+@media (orientation: portrait), (pointer: coarse) {
+  .frame { height: 100dvh; }
+}
+.frame:has(dialog[open]) :is(header, .brand, .pin, .handbook, .valley .scroll-indicator) { opacity: 0; }
 .brand, header {
   transition: opacity .18s;
   position: absolute;
@@ -51,3 +54,8 @@ header button { pointer-events: auto; }
 .control:is(:hover, :focus-visible) { filter: brightness(1.2); border-color: #fff2b9; }
 .control:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .control:active { transform: translateY(.15cqw); }
+@media (pointer: coarse) {
+  .brand, header { padding: max(12px, 1.8cqw) max(12px, 2.1cqw); }
+  .brand img { width: max(88px, 12cqw); }
+  .control { width: max(44px, 3.35cqw); }
+}

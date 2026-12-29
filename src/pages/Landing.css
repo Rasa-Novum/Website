@@ -32,6 +32,7 @@
 @keyframes flicker { 0%, 100%, 42% { opacity: .15; } 20%, 67% { opacity: 1; } }
 .hotspot {
   pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
   outline: none;
   color: #fffcf4;
 }
@@ -43,8 +44,6 @@
   opacity: 0;
   transition: opacity .2s;
 }
-.hotspot:is(:hover, :focus-visible) .region { opacity: .27; }
-.hotspot:active .region { opacity: .6; }
 .pin {
   pointer-events: auto;
   position: absolute;
@@ -68,13 +67,19 @@
 .sprite img, .handbook img {
   display: block;
   width: 100%;
-  filter: drop-shadow(2px 2px #140e0abf);
+  filter: var(--marker-filter, drop-shadow(2px 2px #140e0abf));
 }
 @keyframes bob { 50% { transform: translateY(4px); } }
-.hotspot:is(:hover,:focus-visible) .pin, .handbook:is(:hover, :focus-visible) { color: #fff29d; }
-.hotspot:is(:hover,:focus-visible) .sprite, .handbook:is(:hover, :focus-visible) img {
-  filter: brightness(1.2) drop-shadow(0 0 6px #ffd545);
+.valley { --glow: brightness(1.2) drop-shadow(0 0 6px #ffd545); }
+.hotspot:focus-visible .region { opacity: .27; }
+.hotspot:focus-visible, .handbook:focus-visible { --marker-filter: var(--glow); color: #fff29d; }
+.handbook:focus-visible { animation: none; }
+@media (hover: hover) {
+  .hotspot:hover .region { opacity: .27; }
+  .hotspot:hover, .handbook:hover { --marker-filter: var(--glow); color: #fff29d; }
+  .handbook:hover { animation: none; }
 }
+.hotspot:active .region { opacity: .6; }
 .handbook {
   position: absolute;
   z-index: 1;
@@ -87,10 +92,28 @@
   animation: prompt 2.62s ease-in-out infinite;
 }
 .handbook img { width: var(--item); }
+@media (orientation: portrait), (pointer: coarse) and (max-aspect-ratio: 16/9) {
+  .scene {
+    inset: 0 auto auto 0;
+    transform: none;
+    height: 100%;
+    width: auto;
+    overflow: clip;
+  }
+  .valley { font-size: clamp(12px, 2dvh, 18px); }
+  .pin { top: max(var(--anchor-y), min(125px, 31dvh)); }
+  .handbook { bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+.valley:has(.scroll-indicator:not([hidden])) .handbook {
+  bottom: calc(var(--indicator-bottom) + 22px);
+}
+@media (pointer: coarse) {
+  .handbook span { display: none; }
+  .handbook { min-width: 44px; min-height: 44px; place-items: center; }
+}
 @keyframes prompt { 50% { opacity: .15; } }
-.handbook:is(:hover, :focus-visible) { animation: none; }
 .frame:has(dialog[open]) .handbook[aria-expanded="false"] { animation: none; }
-.hotspot[aria-expanded="true"] .region { animation: flash .38s ease-out; }
+.hotspot[aria-expanded="true"] .region { animation: flash .38s ease-out forwards; }
 .handbook[aria-expanded="true"] { animation: book-glow .32s ease-out; }
 @keyframes book-glow {
   from { opacity: 1; filter: drop-shadow(0 0 .6cqw #ffe798); }

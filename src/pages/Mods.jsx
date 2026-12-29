@@ -3,6 +3,7 @@ import { mods } from '../mods';
 import text from '../lang/en_us.json';
 import downloads from '../downloads.json';
 import Icon from '../components/Icon';
+import Panorama from '../components/Panorama';
 import BlockBackground, { prepareWall } from '../components/BlockBackground';
 import AltarBook, { prepareBook } from '../components/AltarBook';
 import loadImage from '../loadImage';
@@ -47,9 +48,7 @@ function ModInfo({ mod }) {
     </div>
   );
 
-  if (mod.theme === 'altar') return <AltarBook mod={mod}>{links}</AltarBook>;
-
-  return (
+  const content = mod.theme === 'altar' ? <AltarBook mod={mod}>{links}</AltarBook> : (
     <section className={mod.theme + ' ' + mod.slug}>
       {mod.paper && <img className="paper" src={mod.paper} alt="" />}
       {mod.theme === 'blocks' && <BlockBackground slug={mod.slug} />}
@@ -63,6 +62,13 @@ function ModInfo({ mod }) {
         {links}
       </div>
     </section>
+  );
+
+  if (mod.theme !== 'altar' && mod.theme !== 'journal') return content;
+  return (
+    <div className="book-reader">
+      <Panorama layer="spread">{content}</Panorama>
+    </div>
   );
 }
 

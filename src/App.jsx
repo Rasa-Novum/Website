@@ -5,7 +5,6 @@ import Mods, { prepareDialogs } from './pages/Mods';
 import text from './lang/en_us.json';
 import { mods, handbook } from './mods';
 import useDialogSound from './useDialogSound';
-import './App.css';
 
 const { pages } = text;
 

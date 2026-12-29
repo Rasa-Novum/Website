@@ -3,11 +3,10 @@ import loadImage from '../loadImage';
 
 const tile = 16;
 const width = 7 * tile;
-const height = 5 * tile;
 const brightness = [0.95, 1, 0.9, 0.8];
 
 // TimberFrameModelGeometry.raster
-function timberCell(x, y) {
+function timberCell(x, y, height) {
   y = height - y - 0.5;
   x += 0.5;
   const distances = [
@@ -38,17 +37,17 @@ async function texture(name) {
 }
 
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-function rockCell(x, y) {
+function rockCell(x, y, height) {
   const offset = bayer[x % 4 + 4 * (y % 4)] - 8;
   const depth = y + offset + Math.sin(x / 7) * 2 + Math.sin(x / 13) * 2;
   return { material: depth < 13 ? 0 : depth < height - 17 ? 1 : 2, light: 1 };
 }
 
-function raster(textures, cell) {
+function raster(textures, cell, height) {
   const frame = new ImageData(width, height);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      const { material, light } = cell(x, y);
+      const { material, light } = cell(x, y, height);
       const pixels = textures[material];
       const source = 4 * ((y % tile) * tile + x % tile);
       const target = 4 * (y * width + x);
@@ -63,7 +62,13 @@ function raster(textures, cell) {
 }
 
 function background(names, cell) {
-  return Promise.all(names.map(texture)).then(textures => raster(textures, cell)).catch(() => null);
+  return Promise.all(names.map(texture)).then(textures => {
+    let frame;
+    return height => {
+      if (frame?.height !== height) frame = raster(textures, cell, height);
+      return frame;
+    };
+  }).catch(() => null);
 }
 
 const walls = {
@@ -80,9 +85,19 @@ export function prepareWall(slug) {
 export default function BlockBackground({ slug }) {
   const canvas = useRef(null);
   useEffect(() => {
-    prepareWall(slug).then(frame => {
-      if (frame && canvas.current) canvas.current.getContext('2d').putImageData(frame, 0, 0);
+    const layer = canvas.current;
+    const wall = prepareWall(slug);
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      if (!contentRect.width || !contentRect.height) return;
+      const height = Math.round(width * contentRect.height / contentRect.width);
+      wall.then(draw => {
+        if (!draw || !layer.isConnected) return;
+        layer.height = height;
+        layer.getContext('2d').putImageData(draw(height), 0, 0);
+      });
     });
+    observer.observe(layer);
+    return () => observer.disconnect();
   }, [slug]);
-  return <canvas className="wall" ref={canvas} width={width} height={height} aria-hidden="true" />;
+  return <canvas className="wall" ref={canvas} width={width} aria-hidden="true" />;
 }
