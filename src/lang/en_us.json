@@ -20,7 +20,7 @@
     },
     "roxy": {
       "name": "Roxy",
-      "description": "See distant peaks and valleys by running Voxy on older Minecraft versions. Roxy lets you run Voxy on Fabric, Forge and NeoForge."
+      "description": "See distant peaks and valleys by running Voxy on older Minecraft versions and different mod loaders thanks to Roxy, a translation layer for Voxy."
     },
     "timber-frames": {
       "name": "Timber Frames",
@@ -28,7 +28,7 @@
     },
     "rock-n-stone": {
       "name": "Rock n Stone",
-      "description": "Customize ore generation, then sample the terrain before you dig. Ore deposits form in different climates and environments, giving you clues about where to prospect."
+      "description": "Customize ore generation based on values that shape the terrain in your worlds. Use the core sampling mechanics to see what's underneath the surface before you commit to excavation."
     },
     "enchanting-altar": {
       "name": "Altar-native Enchanting",
@@ -63,8 +63,8 @@
         {
           "name": "spektrum",
           "role": "Developer & Modpack Curator",
-          "link": "https://x.com/spekkyR6",
-          "avatar": "/assets/spektrum.jpg"
+          "link": "https://github.com/spektrumm",
+          "avatar": "/assets/spektrum.gif"
         },
         {
           "name": "Michiel de Ruyter",
@@ -115,7 +115,7 @@
         {
           "name": "GitHub",
           "role": "Visit to post issues and check documentation",
-          "link": "https://github.com/RasaNovum",
+          "link": "https://github.com/Rasa-Novum",
           "icon": "github"
         }
       ],

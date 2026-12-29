@@ -72,6 +72,7 @@ function background(names, cell) {
 const walls = {
   'timber-frames': background(['timber/plaster_white', 'timber/oak_timber'], timberCell),
   'rock-n-stone': background(['dirt', 'stone', 'deepslate'], rockCell),
+  'ender-sender': background(['obsidian'], () => ({ material: 0, light: 1 })),
 };
 
 export default function BlockBackground({ slug }) {
