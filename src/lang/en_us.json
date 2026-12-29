@@ -24,7 +24,7 @@
     },
     "timber-frames": {
       "name": "Timber Frames",
-      "description": "Build timber framed homes with beams that connect across blocks. Use the broadknife to shape the beams and customize each wall."
+      "description": "Build timber-framed homes with beams that connect across blocks. Use the broadknife to shape the beams and customize each wall."
     },
     "rock-n-stone": {
       "name": "Rock n Stone",
@@ -79,8 +79,8 @@
       "title": "Rasa Novum's Core Philosophies:",
       "principles": [
         {
-          "heading": "#1 - Incentivise Infrastructure",
-          "body": "Players are encouraged to build infrastructure that benefits the community. This can be anything from a public farm, to a fast travel system, to a community storage area. We want to reward players for going above and beyond to help the server grow."
+          "heading": "#1 - Incentivize Infrastructure",
+          "body": "Players are encouraged to build infrastructure that benefits the community. This can be anything from a public farm to a fast travel system or a community storage area. We want to reward players for going above and beyond to help the server grow."
         },
         {
           "heading": "#2 - Encourage Community",
