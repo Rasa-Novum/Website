@@ -1,9 +1,8 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, ViewTransition } from 'react';
 import { mods } from '../mods';
 import text from '../lang/en_us.json';
 import downloads from '../downloads.json';
 import Icon from '../components/Icon';
-import IconButton from '../components/IconButton';
 import BlockBackground, { prepareWall } from '../components/BlockBackground';
 import AltarBook, { prepareBook } from '../components/AltarBook';
 import loadImage from '../loadImage';
@@ -69,7 +68,7 @@ function ModInfo({ mod }) {
 
 function Menu({ open }) {
   return (
-    <section className="panel">
+    <>
       <h2>{text.siteName}</h2>
       <div className="catalog">
         {mods.map(item => (
@@ -83,11 +82,11 @@ function Menu({ open }) {
           <button key={path} onClick={() => open(path)}>{name}</button>
         )}
       </div>
-    </section>
+    </>
   );
 }
 
-export default function Mods({ mod, page, open, close }) {
+export default function Mods({ current, mod, page, open, close }) {
   const dialog = useRef(null);
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -95,16 +94,28 @@ export default function Mods({ mod, page, open, close }) {
     return () => element.close();
   }, []);
 
+  useLayoutEffect(() => {
+    if (!dialog.current.contains(document.activeElement)) dialog.current.focus();
+  }, [current]);
+
   return (
     <dialog ref={dialog} aria-label={mod?.name || page?.name || text.menu}
-      onCancel={close} onClick={event => { if (event.target === dialog.current) close(); }}>
-      <IconButton className="close" icon="close" label={text.close} onClick={close} />
-      {mod ? <ModInfo mod={mod} /> : page ? (
-        <section className="panel">
-          <button className="return" onClick={() => open('mods')}>&lt; {text.menu}</button>
-          <InfoPage page={page} />
-        </section>
-      ) : <Menu open={open} />}
+      onCancel={event => { event.preventDefault(); close(); }}
+      onClick={event => { if (event.target === dialog.current) close(); }}>
+      <ViewTransition name={mod ? 'mod-card' : 'dialog-panel'}>
+        {mod ? <ModInfo key={current} mod={mod} /> : (
+          <section key={current} className="panel">
+            <div className="panel-body">
+              {page ? (
+                <>
+                  <button className="return" onClick={() => open('mods')}>&lt; {text.menu}</button>
+                  <InfoPage page={page} />
+                </>
+              ) : <Menu open={open} />}
+            </div>
+          </section>
+        )}
+      </ViewTransition>
     </dialog>
   );
 }

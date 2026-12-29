@@ -1,8 +1,8 @@
 import Icon from './Icon';
 
-export default function IconButton({ icon, label, className = '', ...props }) {
+export default function IconButton({ icon, label, ...props }) {
   return (
-    <button className={'control ' + className} title={label} aria-label={label} {...props}>
+    <button className="control" title={label} aria-label={label} {...props}>
       <Icon name={icon} />
     </button>
   );

@@ -20,27 +20,34 @@
   pointer-events: none;
   z-index: 1;
 }
-header { display: flex; justify-content: flex-end; }
+header { display: flex; justify-content: flex-end; gap: max(5px, .7cqw); }
 .brand img {
   display: block;
   width: 12cqw;
   filter: drop-shadow(3px 3px #120c0be0) drop-shadow(0 0 .48cqw #ff202080);
 }
 header button { pointer-events: auto; }
-.lighting { margin-right: .7cqw; }
 .control {
   display: grid;
   place-items: center;
-  width: 3.35cqw;
+  width: max(28px, 3.35cqw);
   aspect-ratio: 1;
-  background: #171614ad;
-  border: .15cqw solid #130f0ecc;
-  box-shadow: inset .14cqw .14cqw #ffffff4d, inset -.14cqw -.14cqw #0006, 0 .18cqw #130f0e80;
+  image-rendering: pixelated;
+  background: linear-gradient(#0907174d, #0907174d), #39383f url('/assets/scene/deepslate.webp') center / cover;
+  border: max(1px, .15cqw) solid #131216;
+  box-shadow: inset .18cqw .18cqw #ffffff42, inset -.18cqw -.18cqw #0007, 0 .18cqw #100e1280;
+  transition: filter .15s, border-color .15s;
 }
 .control svg {
   width: 74%;
   height: auto;
-  filter: drop-shadow(.14cqw .14cqw #1e1a18);
+  filter: drop-shadow(.14cqw .14cqw #17161c);
 }
-.control:hover, .control:focus-visible { background: #40392ad9; border-color: #fff2b9; color: #fff2b9; }
+.day .control {
+  background: linear-gradient(#fff5, #fff5), #aaa url('/assets/scene/stone.webp') center / cover;
+  color: #242328;
+}
+.day .control svg { filter: drop-shadow(.14cqw .14cqw #fff9); }
+.control:is(:hover, :focus-visible) { filter: brightness(1.2); border-color: #fff2b9; }
+.control:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .control:active { transform: translateY(.15cqw); }

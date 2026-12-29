@@ -8,16 +8,22 @@ dialog {
   animation: appear .23s ease-out;
 }
 dialog::backdrop { background: #0d0907a8; animation: dim .24s ease-in; }
+:root:has(dialog[open]) { view-transition-name: none; }
+::view-transition-group(dialog-panel), ::view-transition-group(dialog-content), ::view-transition-group(mod-card) {
+  animation-duration: .2s;
+  animation-timing-function: ease-in-out;
+}
+::view-transition-old(dialog-panel), ::view-transition-new(dialog-panel) { height: 100%; }
+::view-transition-old(mod-card), ::view-transition-new(mod-card) { height: 100%; object-fit: none; }
+::view-transition-group(dialog-content) { overflow: clip; }
+::view-transition-old(dialog-content), ::view-transition-new(dialog-content) {
+  height: 100%;
+  object-fit: none;
+  animation: appear .11s ease-out .09s both;
+}
+::view-transition-old(dialog-content) { animation: appear .1s ease-in reverse both; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes dim { from { background: transparent; } }
-.control.close {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  margin-bottom: .65cqw;
-  width: clamp(28px, 2.6cqw, 5dvh);
-  z-index: 2;
-}
 dialog > section:not(.altar-book) { text-align: center; }
 dialog h2 { font: inherit; }
 dialog p { line-height: 1.45; }
@@ -25,7 +31,6 @@ dialog p { line-height: 1.45; }
   position: relative;
   text-decoration: none;
 }
-
 :is(.download, .links button, .return)::after {
   content: "";
   position: absolute;
@@ -115,22 +120,32 @@ dialog p { line-height: 1.45; }
 .journal .mod-title { gap: .75em; }
 .journal h2 { font-size: 1.18em; }
 :is(.parchment, .journal, .timber-frames) .download:is(:hover, :focus-visible) { color: #922e15; }
-.panel, .blocks {
-  width: min(31em, 85cqw);
-  padding: 2.2cqw;
-  max-height: min(44cqw, 82dvh);
-  overflow: auto;
-  display: grid;
-  justify-items: center;
+.panel-body {
+  view-transition-name: dialog-content;
+  width: 100%;
+  /* Clip scrolling content inside the frame's inset highlight. */
+  --rim: calc(var(--bevel) + 2px);
+  border: var(--rim) solid transparent;
+  padding: calc(2.2cqw - var(--rim));
   gap: 1.6cqw;
+}
+.panel, .blocks {
+  --bevel: .18cqw;
+  width: min(31em, 85cqw);
   background: #211d19f5;
   border: .2cqw solid #0c0908;
-  box-shadow: inset .18cqw .18cqw #837863, inset -.18cqw -.18cqw #493f35, 0 .45cqw 0 #0006;
+  box-shadow: inset var(--bevel) var(--bevel) #837863, inset calc(-1 * var(--bevel)) calc(-1 * var(--bevel)) #493f35, 0 .45cqw 0 #0006;
   text-shadow: var(--shadow);
+}
+.panel-body, .blocks, .roxy {
+  display: grid;
+  justify-items: center;
+  max-height: min(44cqw, 82dvh);
+  overflow: auto;
   scrollbar-color: #aa9570 #14100d;
 }
 @supports selector(::-webkit-scrollbar) {
-  .panel, .blocks { scrollbar-color: auto; }
+  .panel-body, .blocks, .roxy { scrollbar-color: auto; }
   dialog ::-webkit-scrollbar { width: 14px; }
   dialog ::-webkit-scrollbar-track { background: #100d0b; border: 2px solid #332b21; }
   dialog ::-webkit-scrollbar-thumb {
