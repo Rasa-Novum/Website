@@ -198,3 +198,12 @@ dialog p { line-height: 1.45; }
     linear-gradient(var(--lines)) center / var(--grid) var(--grid);
   pointer-events: none;
 }
+
+.ender-sender {
+  background: #100918;
+  border: min(.2em, .35cqw) solid #890089;
+  box-shadow: 0 .45cqw .6cqw #0009, inset 0 0 0 1px #0008, inset 0 0 2.5em #07030bb8;
+  --shadow: 2px 2px #09040e, -1px 0 #140a1e, 0 -1px #140a1e;
+}
+.ender-sender h2 { color: #8be8a8; }
+.ender-sender .download:is(:hover, :focus-visible) { color: #e46ee9; }

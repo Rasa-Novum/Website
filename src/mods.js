@@ -36,7 +36,7 @@ const definitions = [
     path: 'M630 879 C631 758 817 718 937 718 C1146 718 1233 806 1233 889 C1233 994 1103 1067 958 1055 C796 1041 630 991 630 879 Z',
   },
   {
-    slug: 'ender-sender', icon: enderSenderIcon, theme: 'panel',
+    slug: 'ender-sender', icon: enderSenderIcon, theme: 'blocks',
     marker: '/assets/scene/ender_eye.png', pin: [1610, 929],
     path: 'M1476 1011 C1476 939 1551 901 1647 937 S1757 1030 1729 1081 C1704 1125 1627 1132 1560 1099 Q1476 1063 1476 1011 Z',
   },
