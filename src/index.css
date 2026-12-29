@@ -13,7 +13,6 @@ body {
   background: #090909;
   color: #fff;
   font-family: Monocraft, monospace;
-  /* Monocraft's glyph grid is nine pixels per em. */
   font-size: 18px;
   -webkit-font-smoothing: none;
 }

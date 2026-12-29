@@ -18,11 +18,8 @@ export default function App({ scene }) {
 
   function toggleScene() {
     setDark(!dark);
-    try {
-      localStorage.setItem('scene', dark ? 'day' : 'night');
-    } catch {
-      // Keep the toggle usable when the browser blocks storage.
-    }
+    try { localStorage.setItem('scene', dark ? 'day' : 'night') }
+    catch { /* Allow failure silently if localStorage is unavailable */ }
   }
 
   const mod = mods.find(item => item.slug === current);
@@ -35,7 +32,6 @@ export default function App({ scene }) {
     return () => window.removeEventListener('popstate', sync);
   }, []);
 
-  // A whole dialog session occupies one history entry, even across menu changes.
   const open = useCallback(slug => {
     const url = '/' + location.search + (slug ? '#' + slug : '');
     if (active) history.replaceState(history.state, '', url);

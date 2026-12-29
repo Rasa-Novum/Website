@@ -18,6 +18,7 @@ dialog::backdrop { background: #0d0907a8; animation: dim .24s ease-in; }
   width: clamp(28px, 2.6cqw, 5dvh);
   z-index: 2;
 }
+dialog > section:not(.altar-book) { text-align: center; }
 dialog h2 { font: inherit; }
 dialog p { line-height: 1.45; }
 .journal h2 {
@@ -29,7 +30,7 @@ dialog p { line-height: 1.45; }
   position: relative;
   text-decoration: none;
 }
-/* A single bar avoids hairline seams between separately painted words. */
+
 :is(.download, .links button, .return)::after {
   content: "";
   position: absolute;
@@ -43,6 +44,7 @@ dialog p { line-height: 1.45; }
   gap: 1em;
   justify-items: center;
 }
+.mod-copy p { text-wrap: balance; }
 .downloads {
   display: flex;
   flex-wrap: wrap;
@@ -50,9 +52,8 @@ dialog p { line-height: 1.45; }
   gap: .6em 1.4em;
 }
 .downloads > * { white-space: nowrap; }
-.journal .downloads { justify-content: start; }
 .icon { display: block; aspect-ratio: 1; width: min(5em, 8cqw); }
-.mod-title { text-align: center; line-height: 1.4; }
+.mod-title { line-height: 1.4; }
 .parchment, .journal {
   position: relative;
   display: grid;
@@ -82,7 +83,6 @@ dialog p { line-height: 1.45; }
   color: #494036;
 }
 .journal .paper { top: 0; }
-.journal .mod-copy { justify-items: start; }
 :is(.parchment, .journal, .timber-frames) .download:is(:hover, :focus-visible) { color: #922e15; }
 .panel, .blocks {
   width: min(31em, 85cqw);
@@ -113,23 +113,22 @@ dialog p { line-height: 1.45; }
 .catalog { width: 100%; }
 .catalog button, .item-list {
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--item) 1fr var(--item);
   gap: 1.25cqw;
   align-items: center;
-  text-align: left;
+  text-align: inherit;
   padding: .48cqw 1cqw;
   cursor: pointer;
 }
 .catalog img, .item-avatar { width: var(--item); height: var(--item); object-fit: contain; }
 :is(.catalog button, .item-list):is(:hover, :focus-visible) { background: #ffffff16; color: #ffdf85; }
 .links { display: flex; gap: 2cqw; }
-.return { justify-self: start; }
 .container strong { font-weight: normal; text-shadow: 1px 0 currentColor, var(--shadow); }
 .container { font-size: min(18px, 2cqw); line-height: 1.5; }
 .container > * { display: block; margin-bottom: 1cqw; }
 .container ul { padding: 0; list-style: none; }
 .container h1 svg { width: 1em; height: 1em; margin-left: .5em; vertical-align: middle; }
-.item-avatar { flex-shrink: 0; }
 .item-list { text-decoration: none; }
 .tag { color: #ffdf85; }
 
@@ -169,7 +168,6 @@ dialog p { line-height: 1.45; }
   pointer-events: none;
 }
 
-/* The three gridlines on the Roxy icon sit 38% of its width apart. */
 .roxy {
   overflow: clip;
   --logo: min(6.4em, 10cqw);

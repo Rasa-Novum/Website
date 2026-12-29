@@ -7,7 +7,7 @@ import rockNStoneIcon from './icons/rock-n-stone.png';
 import enchantingAltarIcon from './icons/enchanting-altar.png';
 import enderSenderIcon from './icons/ender-sender.png';
 
-// Paths and marker anchors share the original 2000 × 1125 scene coordinates.
+// Based on 2000 × 1125 scene screenshot
 const definitions = [
   {
     slug: 'via-romana', icon: viaRomanaIcon, theme: 'parchment',
