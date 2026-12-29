@@ -58,19 +58,19 @@
           "name": "Science Bird",
           "role": "Artist",
           "link": "https://x.com/TheScienceBird",
-          "avatar": "/assets/sciencebird.jpg"
+          "avatar": "/assets/sciencebird.webp"
         },
         {
           "name": "spektrum",
           "role": "Developer & Modpack Curator",
           "link": "https://github.com/spektrumm",
-          "avatar": "/assets/spektrum.gif"
+          "avatar": "/assets/spektrum.webp"
         },
         {
           "name": "Michiel de Ruyter",
           "role": "Translator / Idea Guy",
           "link": "https://x.com/AlecvdeB",
-          "avatar": "/assets/michielderuyter.jpg"
+          "avatar": "/assets/michielderuyter.webp"
         }
       ]
     },
