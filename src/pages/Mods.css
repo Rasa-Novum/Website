@@ -21,11 +21,6 @@ dialog::backdrop { background: #0d0907a8; animation: dim .24s ease-in; }
 dialog > section:not(.altar-book) { text-align: center; }
 dialog h2 { font: inherit; }
 dialog p { line-height: 1.45; }
-.journal h2 {
-  text-decoration: underline;
-  text-decoration-skip-ink: none;
-  text-underline-offset: .18em;
-}
 :is(.download, .links button, .return) {
   position: relative;
   text-decoration: none;
@@ -52,8 +47,23 @@ dialog p { line-height: 1.45; }
   gap: .6em 1.4em;
 }
 .downloads > * { white-space: nowrap; }
+.modrinth { --tint: #36e88b; }
+.curseforge { --tint: #ff8849; }
+.download { color: color-mix(in srgb, currentColor 60%, var(--tint)); }
+:is(.parchment, .journal, .timber-frames) .modrinth { --tint: #008344; }
+:is(.parchment, .journal, .timber-frames) .curseforge { --tint: #c04900; }
 .icon { display: block; aspect-ratio: 1; width: min(5em, 8cqw); }
-.mod-title { line-height: 1.4; }
+.mod-title { line-height: 1.4; gap: .3em; }
+.emblem { margin-bottom: .3em; }
+.tally {
+  display: flex;
+  gap: .45em;
+  align-items: center;
+  font-size: .8em;
+  opacity: .82;
+  white-space: nowrap;
+}
+.tally svg { width: 1em; height: 1em; shape-rendering: crispEdges; }
 .parchment, .journal {
   position: relative;
   display: grid;
@@ -70,19 +80,40 @@ dialog p { line-height: 1.45; }
   color: #392212;
 }
 .parchment .paper { top: -15.31%; }
-.parchment .mod-title { gap: .45em; }
-.parchment h2 { font-size: 1.5em; }
-.parchment .icon { width: 4em; }
+.parchment .mod-title { width: 100%; }
+.parchment h2 {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .45em;
+  font-size: 1.5em;
+}
+.parchment h2::before, .parchment h2::after {
+  content: "";
+  flex: 1;
+  height: .075em;
+  background: currentColor;
+  opacity: .55;
+}
+.parchment .icon {
+  width: 5em;
+  opacity: .8;
+  mix-blend-mode: multiply;
+  mask: url('../icons/tutorial-mask.webp') center / 106% no-repeat;
+}
 .journal {
+  font-size: min(1em, 2.9dvh);
   width: min(41em, 94cqw, 120dvh);
   aspect-ratio: 335 / 220;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 10%;
-  padding-inline: 14%;
+  gap: 8%;
+  padding-inline: 14% 15%;
   color: #494036;
 }
 .journal .paper { top: 0; }
+.journal .mod-title { gap: .75em; }
+.journal h2 { font-size: 1.18em; }
 :is(.parchment, .journal, .timber-frames) .download:is(:hover, :focus-visible) { color: #922e15; }
 .panel, .blocks {
   width: min(31em, 85cqw);

@@ -8,15 +8,11 @@
     <link id="landscape" as="image" fetchpriority="high"
       data-day="/assets/scene/day.webp" data-night="/assets/scene/night.webp" />
     <script>
-      // Start only the saved scene before the app bundle arrives.
       {
         const link = document.getElementById('landscape');
         let night = false;
-        try {
-          night = localStorage.getItem('scene') === 'night';
-        } catch {
-          // Storage may be disabled.
-        }
+        try { night = localStorage.getItem('scene') === 'night' }
+        catch { /* Allow failure silently if localStorage is unavailable */ }
         link.href = night ? link.dataset.night : link.dataset.day;
         link.rel = 'preload';
       }

@@ -1,4 +1,22 @@
 import { test, expect } from '@playwright/test';
+import counts from '../src/downloads.json' with { type: 'json' };
+
+test('published mods show the two stores combined and keep both links', async ({ page }) => {
+  await page.goto('/#mods');
+  const dialog = page.getByRole('dialog');
+  const catalog = await dialog.locator('.catalog button').allTextContents();
+  expect(catalog).toHaveLength(Object.keys(counts).length + 1);
+  for (const [slug, { modrinth, curseforge }] of Object.entries(counts)) {
+    await page.goto('/#' + slug);
+    await expect(dialog.locator('.tally')).toHaveText(
+      (modrinth + curseforge).toLocaleString('en-US') + ' downloads'
+    );
+    await expect(dialog.getByRole('link', { name: 'View on Modrinth' }))
+      .toHaveAttribute('href', 'https://modrinth.com/mod/' + slug);
+    await expect(dialog.getByRole('link', { name: 'View on CurseForge' }))
+      .toHaveAttribute('href', 'https://www.curseforge.com/minecraft/mc-mods/' + slug);
+  }
+});
 
 test('a menu session takes one history entry and preserves back and forward', async ({ page }) => {
   await page.goto('/');
@@ -57,7 +75,9 @@ test('a direct altar link plays through even with the scene still loading', asyn
   await page.route('**/day.webp', () => {});
   await page.goto('/#enchanting-altar', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'Altar-native Enchanting' })).toBeVisible();
-  await expect(page.locator('.altar-book > img:last-child')).toHaveAttribute('src', /book_13\.png$/);
+  await expect(page.locator('.altar-book > img:last-child')).toHaveAttribute('src', /book_13\.webp$/);
+  await expect(page.locator('.tally')).toHaveCount(0);
+  await expect(page.getByText('Work in progress')).toBeVisible();
 });
 
 test('data saver skips prefetching and blocked storage still allows switching', async ({ page }) => {

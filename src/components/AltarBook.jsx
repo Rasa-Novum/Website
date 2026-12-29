@@ -3,12 +3,11 @@ import loadImage from '../loadImage';
 import './AltarBook.css';
 
 const folder = '/assets/scene/altar/';
-const frames = Array.from({ length: 13 }, (_, i) => folder + 'book_' + String(i + 1).padStart(2, '0') + '.png');
-const paper = folder + 'paper.png';
-const partial = folder + 'paper_overlay_partial.png';
-const full = folder + 'paper_overlay_full.png';
+const frames = Array.from({ length: 13 }, (_, i) => folder + 'book_' + String(i + 1).padStart(2, '0') + '.webp');
+const paper = folder + 'paper.webp';
+const partial = folder + 'paper_overlay_partial.webp';
+const full = folder + 'paper_overlay_full.webp';
 
-// A direct link can open the book before the landscape has finished loading.
 let ready;
 export function prepareBook() {
   return ready ??= Promise.all([...frames, paper, partial, full].map(loadImage)).catch(() => false);
@@ -35,7 +34,6 @@ function AltarSeal({ icon }) {
     loadImage(icon).then(image => {
       if (!seal.current) return;
       const ctx = seal.current.getContext('2d');
-      // Use whole rows on the paper's 350 x 250 grid, centered at (113, 132).
       const radius = 22;
       ctx.save();
       ctx.translate(113, 132);
@@ -85,7 +83,6 @@ export default function AltarBook({ mod, children }) {
     };
   }, [reduced]);
 
-  // Frame one is held twice. Pages and text appear under the turning sheets at frame seven.
   const cover = frames[Math.max(0, Math.min(tick, frames.length) - 1)];
   return (
     <section className="altar-book">

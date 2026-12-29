@@ -6,8 +6,7 @@ const width = 7 * tile;
 const height = 5 * tile;
 const brightness = [0.95, 1, 0.9, 0.8];
 
-// TimberFrameModelGeometry.raster, specialized to the outside edges and four
-// single-block braces. The mod measures signed distances in Y-up face pixels.
+// TimberFrameModelGeometry.raster
 function timberCell(x, y) {
   y = height - y - 0.5;
   x += 0.5;
@@ -24,14 +23,13 @@ function timberCell(x, y) {
     if (Math.abs(distance) < radius) {
       return { material: 1, light: brightness[Math.floor(radius - distance)] };
     }
-    // One pixel right for vertical/rising beams, down for the others.
     if (Math.abs(distance + scale) < radius) shadow = true;
   }
   return { material: 0, light: shadow ? 0.9 : 1 };
 }
 
 async function texture(name) {
-  const image = await loadImage('/assets/scene/' + name + '.png');
+  const image = await loadImage('/assets/scene/' + name + '.webp');
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = tile;
   const ctx = canvas.getContext('2d');
@@ -39,7 +37,6 @@ async function texture(name) {
   return ctx.getImageData(0, 0, tile, tile).data;
 }
 
-// Ordered dithering keeps the strata on the same pixel grid as the block textures.
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 function rockCell(x, y) {
   const offset = bayer[x % 4 + 4 * (y % 4)] - 8;

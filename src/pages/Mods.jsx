@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import { mods } from '../mods';
 import text from '../lang/en_us.json';
+import downloads from '../downloads.json';
+import Icon from '../components/Icon';
 import IconButton from '../components/IconButton';
 import BlockBackground, { prepareWall } from '../components/BlockBackground';
 import AltarBook, { prepareBook } from '../components/AltarBook';
@@ -18,16 +20,29 @@ export function prepareDialogs() {
 }
 
 const providers = [
-  [text.modrinth, 'https://modrinth.com/mod/'],
-  [text.curseforge, 'https://www.curseforge.com/minecraft/mc-mods/'],
+  ['modrinth', 'https://modrinth.com/mod/'],
+  ['curseforge', 'https://www.curseforge.com/minecraft/mc-mods/'],
 ];
+
+const format = new Intl.NumberFormat('en-US').format;
+
+function DownloadCount({ counts }) {
+  if (!counts) return null;
+  const { modrinth, curseforge } = counts;
+  return (
+    <small className="tally" title={`Modrinth · ${format(modrinth)}\nCurseForge · ${format(curseforge)}`}>
+      <Icon name="download" />
+      {format(modrinth + curseforge)} {text.downloads}
+    </small>
+  );
+}
 
 function ModInfo({ mod }) {
   const links = (
     <div className="downloads">
-      {mod.unpublished ? <span>{text.workInProgress}</span> : providers.map(([label, base]) => (
-        <a key={base} className="download" href={base + mod.slug} target="_blank" rel="noreferrer">
-          {label}
+      {mod.unpublished ? <span>{text.workInProgress}</span> : providers.map(([provider, base]) => (
+        <a key={provider} className={`download ${provider}`} href={base + mod.slug} target="_blank" rel="noreferrer">
+          {text[provider]}
         </a>
       ))}
     </div>
@@ -42,6 +57,7 @@ function ModInfo({ mod }) {
       <div className="mod-title">
         <div className="emblem"><img className="icon" src={mod.icon} alt="" /></div>
         <h2>{mod.name}</h2>
+        {!mod.unpublished && <DownloadCount counts={downloads[mod.slug]} />}
       </div>
       <div className="mod-copy">
         <p>{mod.description}</p>

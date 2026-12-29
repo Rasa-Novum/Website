@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '37 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,6 +24,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Refresh download counts
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        run: node scripts/refresh-downloads.js
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm test
       - uses: actions/upload-pages-artifact@v5
